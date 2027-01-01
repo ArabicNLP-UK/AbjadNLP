@@ -205,20 +205,20 @@
         <span class="marker" aria-hidden="true">%</span>
         <div>
           <h3>Evaluation</h3>
-          <p>Submissions are scored with word error rate (WER) on normalised text: the number of words inserted, deleted or replaced to turn the predictions into the references, divided by the number of reference words. Lower is better; 0 is perfect. A word with one wrong letter counts as one wrong word. The public leaderboard scores the development sentences, whose answers are provided; the final ranking uses only the private leaderboard, which scores the hidden test sentences.</p>
+          <p>Submissions are scored with 1 − word error rate (1 − WER), capped below at 0, on normalised text. WER is the number of words inserted, deleted or replaced to turn the predictions into the references, divided by the number of reference words. Higher is better; 1 is perfect, and 0 is the lowest score, given to any submission with a WER of 1 or more. A word with one wrong letter counts as one wrong word. The public leaderboard scores the development sentences, whose answers are provided; the final ranking uses only the private leaderboard, which scores the hidden test sentences.</p>
         </div>
       </div>
       <div class="data-note">
         <span class="marker" aria-hidden="true">≈</span>
         <div>
           <h3>Baselines</h3>
-          <p>Word error rate of the organisers' baselines on the hidden test sentences, trained on the competition training data:</p>
+          <p>Scores (1 − WER capped below at 0; higher is better) of the organisers' baselines on the hidden test sentences, trained on the competition training data:</p>
           <table class="baselines">
             <thead><tr><th scope="col">System</th><th scope="col">Subtask 1<br><span>Arabic → Arabizi</span></th><th scope="col">Subtask 2<br><span>Arabizi → Arabic</span></th></tr></thead>
             <tbody>
-              <tr><th scope="row">ByT5-small, fine-tuned</th><td>0.264</td><td>0.213</td></tr>
-              <tr><th scope="row">Word lookup with character rules</th><td>0.344</td><td>0.258</td></tr>
-              <tr><th scope="row">Copying the input</th><td>1.00</td><td>1.02</td></tr>
+              <tr><th scope="row">ByT5-small, fine-tuned</th><td>0.736</td><td>0.787</td></tr>
+              <tr><th scope="row">Word lookup with character rules</th><td>0.656</td><td>0.742</td></tr>
+              <tr><th scope="row">Copying the input</th><td>0</td><td>0</td></tr>
             </tbody>
           </table>
         </div>
@@ -251,7 +251,7 @@
       <dl class="status-list">
         <div><dt>Subtasks</dt><dd><a href="https://www.kaggle.com/competitions/abjad-translit-2027-subtask-1-arabic-to-arabizi" target="_blank" rel="noopener noreferrer">Subtask 1: Arabic → Arabizi</a><br><a href="https://www.kaggle.com/competitions/abjad-translit-2027-subtask-2-arabizi-to-arabic" target="_blank" rel="noopener noreferrer">Subtask 2: Arabizi → Arabic</a></dd></div>
         <div><dt>Data access and licensing</dt><dd>On Kaggle; CC BY-NC 4.0, derived from DODa</dd></div>
-        <div><dt>Evaluation</dt><dd>Word error rate on normalised text (lower is better)</dd></div>
+        <div><dt>Evaluation</dt><dd>1 − word error rate on normalised text, capped below at 0 (higher is better)</dd></div>
         <div><dt>Registration and submissions</dt><dd>Registration open via the <a href="https://forms.gle/P4byptW1ndvz2upR8" target="_blank" rel="noopener noreferrer">registration form</a>; submissions through Kaggle</dd></div>
         <div><dt>Shared-task dates</dt><dd>To be announced</dd></div>
       </dl>
